@@ -115,7 +115,8 @@ x \qquad \text{ if } x > 0\\
 $$
 
 ### `ClippedReLU`
- with $C$ as a "Ceiling"-Parameter
+with $C$ as a "Ceiling"-Parameter
+
 $$f(x) =
 \begin{cases}
 0 \qquad \text{ if } x < 0\\
@@ -131,6 +132,7 @@ x \qquad \text{ if } x > 0\\
 \end{cases}
 $$
 ### `Sigmoid`
- with $k$ as a constant
+with $k$ as a constant
+
 $$f(x) = \dfrac{1}{1 + e^{-k\cdot x}}$$
 
