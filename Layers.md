@@ -1,17 +1,27 @@
 # Overview
 |      Name     	| Input Type 	| Output Type 	| Input Count 	| Output Count 	|                 Requirements                	|
 |:-------------:	|:----------:	|:-----------:	|:-----------:	|:------------:	|:-------------------------------------------:	|
+|    **AFFINE**         |         	|       	|       	|       	|                                        	|
 |     Affine    	|      D     	|      D      	|      1      	|       1      	|                                             	|
 |  AffineMulti  	|      D     	|      D      	|      1      	|       1      	|                                             	|
 | AffineBatched 	|      D     	|      D      	|      1      	|       1      	| Input and Output size divisible by #Buckets 	|
+|                       |        	|       	|       	|       	|                                        	|
+|    **ACTIVATION**     |         	|       	|       	|       	|                                        	|
 |      ReLU     	|      D     	|      D      	|      1      	|       1      	|                                             	|
 |   LeakyReLU   	|      D     	|      D      	|      1      	|       1      	|                                             	|
 |  ClippedReLU  	|      D     	|      D      	|      1      	|       1      	|                                             	|
 |    Sigmoid    	|      D     	|      D      	|      1      	|       1      	|                                             	|
-|     Merge     	|      D     	|      D      	|      2      	|       1      	| Must not follow a split layer                                            	|
+|                       |        	|       	|       	|       	|                                        	|
+|    **FLOW CONTROL**   |         	|       	|       	|       	|                                        	|
+|     Merge     	|      D     	|      D      	|      2      	|       1      	| Must not follow a split layer                	|
 |     Split     	|      D     	|      D      	|      1      	|       2      	|                                             	|
-|     Select    	|      D     	|      D+S      	|      N+1      	|       1      	|                                             	|
-|   Distribute  	|      D     	|      D+S      	|      1+1      	|       N      	|                                             	|
+|                       |        	|       	|       	|       	|                                        	|
+|    **SELECTORS**      |         	|       	|       	|       	|                                        	|
+|     Select    	|      D+S     	|      D        |      N+1      |       1      	|                                               |
+|     SelectSingle    	|      D+S     	|      D        |      1+1      |       1      	| input must be divisible by #choices           |
+|   Distribute  	|      D+S     	|      D        |      1+1      |       N      	|                                               |
+|                       |        	|       	|       	|       	|                                        	|
+|    **Input**          |         	|       	|       	|       	|                                        	|
 |  SparseInput  	|      -     	|      S      	|      -      	|       1      	|                                             	|
 |   DenseInput  	|      -     	|      D      	|      -      	|       1      	|                                             	|
 
