@@ -54,9 +54,8 @@ Visually this can be interpreted as:
 
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/34272583/230953322-3eb22438-3d70-45ac-89c9-ae432299aeb8.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
+  <img src="https://user-images.githubusercontent.com/34272583/230954773-5fb10bb8-7abc-4659-a9ca-46f31612d890.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
 </p>
-
 
 ```c++
 DenseInput inp{3};
@@ -83,14 +82,16 @@ $$y_i = W_i \cdot x + b_i$$
 
 Visually this can be interpreted as:
 
+
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/34272583/230954773-5fb10bb8-7abc-4659-a9ca-46f31612d890.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
+  <img src="https://user-images.githubusercontent.com/34272583/230959331-83c6ec0b-432d-4187-b7b5-2cdc22e4ad9c.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
 </p>
+
 
 
 ```c++
 DenseInput inp{3};
-AffineBatched affine{&inp, 3, 4};
+AffineBatched affine{&inp, 9, 3};  // as in the example above. 9 total output neurons, 3 batches with therefore 3 neurons each
 ```
 
 The first value is the total mount of neurons. <br>
@@ -98,4 +99,36 @@ The second value describes how many buckets shall be used. <br>
 It only accepts dense inputs. <br>
 
 It is required that both, the neurons in the previous layer as well as the total amount of output neurons are both divisible by the amount of buckets.
+
+****
+
+# `Activations`
+
+Activation functions are a layer which perform element-wise operations. No change on the dimension and no restrictions whatsoever.
+
+### `ReLU`
+$$f(x) =
+\begin{cases}
+x \qquad \text{ if } x > 0\\
+0 \qquad \text{ else }
+\end{cases}
+$$
+
+### `ClippedReLU` with $C$ as a "Ceiling"-Parameter
+$$f(x) =
+\begin{cases}
+0 \qquad \text{ if } x < 0\\
+C \qquad \text{ if } x > C \\
+x \qquad \text{ else }  \\
+\end{cases}
+$$
+### `LeakyReLU`
+$$f(x) =
+\begin{cases}
+x \qquad \text{ if } x > 0\\
+\dfrac{x}{20} \qquad \text{ else }
+\end{cases}
+$$
+### `Sigmoid` with $k$ as a constant
+$$f(x) = \dfrac{1}{1 + e^{-k\cdot x}}$$
 
