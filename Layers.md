@@ -8,7 +8,7 @@
 |   LeakyReLU   	|      D     	|      D      	|      1      	|       1      	|                                             	|
 |  ClippedReLU  	|      D     	|      D      	|      1      	|       1      	|                                             	|
 |    Sigmoid    	|      D     	|      D      	|      1      	|       1      	|                                             	|
-|     Merge     	|      D     	|      D      	|      2      	|       1      	|                                             	|
+|     Merge     	|      D     	|      D      	|      2      	|       1      	| Must not follow a split layer                                            	|
 |     Split     	|      D     	|      D      	|      1      	|       2      	|                                             	|
 |     Select    	|      D     	|      D+S      	|      N+1      	|       1      	|                                             	|
 |   Distribute  	|      D     	|      D+S      	|      1+1      	|       N      	|                                             	|
@@ -136,3 +136,36 @@ with $k$ as a constant
 
 $$f(x) = \dfrac{1}{1 + e^{-k\cdot x}}$$
 
+*** 
+
+# Merge
+
+Merge is a no-op which takes two inputs and concats them vertically.
+They can be different size.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/34272583/230962961-7afa8cc3-64e8-4c16-a226-9ae8a57a299b.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
+</p>
+
+```c++
+DenseInput i1{4};
+DenseInput i2{5};
+Merge m{&i1,&i2};  --> output size = 9
+```
+
+# Split
+
+Split is a no-op and splits an input at a given index into two smaller heads. The heads can then be used in upcoming layers.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/34272583/230963477-4cad30bb-c8f3-4021-a8bc-f9ffee64bfd3.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
+</p>
+
+
+```c++
+DenseInput i1{10};
+Merge m{&i1,4}; 
+
+m[0] --> size = 4
+m[1] --> size = 6 
+```
