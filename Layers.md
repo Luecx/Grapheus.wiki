@@ -1,5 +1,3 @@
-Layer Types:
-
 ## `Affine`
 
 `Affine` performs an affine transformation between the input and the output. Mathematically speaking, this equals
