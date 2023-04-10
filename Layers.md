@@ -19,9 +19,9 @@ Inside the code, the layer can be used the following:
 DenseInput inp{4};
 Affine affine{&inp, 7};
 ```
-
-It takes the previous layer and the amount of neurons in the layer itself.
-It only accepts dense inputs.
+ 
+It takes the previous layer and the amount of neurons in the layer itself. <br>
+It only accepts dense inputs. <br>
 
 ***
 
@@ -39,7 +39,16 @@ Visually this can be interpreted as:
 </p>
 
 
+```c++
+DenseInput inp{3};
+AffineMulti affine{&inp, 3, 4};
+```
 
+The first value is the amount of neurons per bucket. <br>
+The second value describes how many buckets shall be used. <br>
+It only accepts dense inputs. <br>
+
+***
 
 
 
