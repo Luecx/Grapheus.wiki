@@ -114,7 +114,8 @@ x \qquad \text{ if } x > 0\\
 \end{cases}
 $$
 
-### `ClippedReLU` with $C$ as a "Ceiling"-Parameter
+### `ClippedReLU`
+ with $C$ as a "Ceiling"-Parameter
 $$f(x) =
 \begin{cases}
 0 \qquad \text{ if } x < 0\\
@@ -129,6 +130,7 @@ x \qquad \text{ if } x > 0\\
 \dfrac{x}{20} \qquad \text{ else }
 \end{cases}
 $$
-### `Sigmoid` with $k$ as a constant
+### `Sigmoid`
+ with $k$ as a constant
 $$f(x) = \dfrac{1}{1 + e^{-k\cdot x}}$$
 
