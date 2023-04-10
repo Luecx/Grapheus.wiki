@@ -1,3 +1,21 @@
+# Overview
+|      Name     	| Input Type 	| Output Type 	| Input Count 	| Output Count 	|                 Requirements                	|
+|:-------------:	|:----------:	|:-----------:	|:-----------:	|:------------:	|:-------------------------------------------:	|
+|     Affine    	|      D     	|      D      	|      1      	|       1      	|                                             	|
+|  AffineMulti  	|      D     	|      D      	|      1      	|       1      	|                                             	|
+| AffineBatched 	|      D     	|      D      	|      1      	|       1      	| Input and Output size divisible by #Buckets 	|
+|      ReLU     	|      D     	|      D      	|      1      	|       1      	|                                             	|
+|   LeakyReLU   	|      D     	|      D      	|      1      	|       1      	|                                             	|
+|  ClippedReLU  	|      D     	|      D      	|      1      	|       1      	|                                             	|
+|    Sigmoid    	|      D     	|      D      	|      1      	|       1      	|                                             	|
+|     Merge     	|      D     	|      D      	|      2      	|       1      	|                                             	|
+|     Split     	|      D     	|      D      	|      1      	|       2      	|                                             	|
+|     Select    	|      D     	|      D      	|      N      	|       1      	|                                             	|
+|   Distribute  	|      D     	|      D      	|      1      	|       N      	|                                             	|
+|  SparseInput  	|      -     	|      S      	|      -      	|       1      	|                                             	|
+|   DenseInput  	|      -     	|      D      	|      -      	|       1      	|                                             	|
+
+
 # `Affine`
 
 `Affine` performs an affine transformation between the input and the output. Mathematically speaking, this equals
