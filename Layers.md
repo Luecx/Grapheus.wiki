@@ -17,7 +17,7 @@
 |     Split     	|      D     	|      D      	|      1      	|       2      	|                                             	|
 |                       |        	|       	|       	|       	|                                        	|
 |    **SELECTORS**      |         	|       	|       	|       	|                                        	|
-|     Select    	|      D+S     	|      D        |      N+1      |       1      	|                                               |
+|     Select    	|      D+S     	|      D        |      N+1      |       1      	| All inputs must have the same size            |
 |     SelectSingle    	|      D+S     	|      D        |      1+1      |       1      	| input must be divisible by #choices           |
 |   Distribute  	|      D+S     	|      D        |      1+1      |       N      	|                                               |
 |                       |        	|       	|       	|       	|                                        	|
@@ -179,3 +179,17 @@ Merge m{&i1,4};
 m[0] --> size = 4
 m[1] --> size = 6 
 ```
+
+
+# `Select`
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/34272583/230995293-ff4b68f8-0513-41d9-8588-cf1b3e8ce464.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
+</p>
+
+# `SelectSingle`
+
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/34272583/230995321-9e8d75a3-e6c0-440e-8c9b-ce56c36532a3.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
+</p>
