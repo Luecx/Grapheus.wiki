@@ -10,8 +10,8 @@
 |    Sigmoid    	|      D     	|      D      	|      1      	|       1      	|                                             	|
 |     Merge     	|      D     	|      D      	|      2      	|       1      	|                                             	|
 |     Split     	|      D     	|      D      	|      1      	|       2      	|                                             	|
-|     Select    	|      D     	|      D      	|      N      	|       1      	|                                             	|
-|   Distribute  	|      D     	|      D      	|      1      	|       N      	|                                             	|
+|     Select    	|      D     	|      D+S      	|      N+1      	|       1      	|                                             	|
+|   Distribute  	|      D     	|      D+S      	|      1+1      	|       N      	|                                             	|
 |  SparseInput  	|      -     	|      S      	|      -      	|       1      	|                                             	|
 |   DenseInput  	|      -     	|      D      	|      -      	|       1      	|                                             	|
 
