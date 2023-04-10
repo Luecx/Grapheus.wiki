@@ -1,4 +1,4 @@
-## `Affine`
+# `Affine`
 
 `Affine` performs an affine transformation between the input and the output. Mathematically speaking, this equals
 
@@ -26,7 +26,7 @@ It only accepts dense inputs. <br>
 ***
 
 
-## `AffineMulti`
+# `AffineMulti`
 
 `AffineMulti` performs multiple affine transformation between one input and multiple outputs. To be precise, the output is stacked into a single consecutive matrix. Mathematically speaking, this equals:
 
@@ -34,8 +34,9 @@ $$y_i = W_i \cdot x + b_i$$
 
 Visually this can be interpreted as:
 
+
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/34272583/230946096-817fea29-0770-4791-8433-5b1c843b2ae7.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
+  <img src="https://user-images.githubusercontent.com/34272583/230953322-3eb22438-3d70-45ac-89c9-ae432299aeb8.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
 </p>
 
 
@@ -51,4 +52,32 @@ It only accepts dense inputs. <br>
 ***
 
 
+
+# `AffineBatched`
+
+`AffineBatched` performs multiple affine transformation between multiple stacked inputs and multiple outputs. To be precise, the output is stacked into a single consecutive matrix. Same applies for the input. Mathematically speaking, this equals:
+
+$$y_i = W_i \cdot x_i + b_i$$
+
+(comperad to `AffineMulti`):
+
+$$y_i = W_i \cdot x + b_i$$
+
+Visually this can be interpreted as:
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/34272583/230954773-5fb10bb8-7abc-4659-a9ca-46f31612d890.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
+</p>
+
+
+```c++
+DenseInput inp{3};
+AffineBatched affine{&inp, 3, 4};
+```
+
+The first value is the total mount of neurons. <br>
+The second value describes how many buckets shall be used. <br>
+It only accepts dense inputs. <br>
+
+It is required that both, the neurons in the previous layer as well as the total amount of output neurons are both divisible by the amount of buckets.
 
