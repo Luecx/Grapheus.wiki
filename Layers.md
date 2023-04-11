@@ -24,6 +24,9 @@
 |    **Input**          |         	|       	|       	|       	|                                        	|
 |  SparseInput  	|      -     	|      S      	|      -      	|       1      	|                                             	|
 |   DenseInput  	|      -     	|      D      	|      -      	|       1      	|                                             	|
+|                       |        	|       	|       	|       	|                                        	|
+|    **Misc**           |         	|       	|       	|       	|                                        	|
+|    WeightedSum        |     D 	|      D        |      2 	|      1 	| Both inputs must have the same size           |
 
 
 # `Affine`
@@ -183,13 +186,53 @@ m[1] --> size = 6
 
 # `Select`
 
+`Select` takes a list of N inputs and only feed one of them forward. The decision is done based on an additional selector input.
+This selector input is cast to an integer and used to tell which input to take. 
+
 <p align="center">
   <img src="https://user-images.githubusercontent.com/34272583/230995293-ff4b68f8-0513-41d9-8588-cf1b3e8ce464.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
 </p>
 
-# `SelectSingle`
+```c++
+DenseInput inp1{5};
+DenseInput inp2{5};
+    
+DenseInput indices{1};
+    
+Select select{{&inp1, &inp2}, &indices};
+```
 
+# `SelectSingle`
+`Select` effectively does the same as `Select` except that all inputs are assumed to be stacked vertically into a single output. It takes this output and the amount of buckets to use. The decision is done based on an additional selector input.
+This selector input is cast to an integer and used to tell which input to take. 
+
+It is required that the size of the input is divisible by the amount of choices there are.
+
+```c++
+DenseInput inp1{6};
+DenseInput indices{1};
+    
+Select select{&inp1, &indices, 3}; // 3 choices --> output size = 2
+```
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/34272583/230995321-9e8d75a3-e6c0-440e-8c9b-ce56c36532a3.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
 </p>
+
+# `WeightedSum`
+Performs a weighted sum between both inputs. This can be used for:
+- average of two inputs ($\alpha = 0.5, \beta = 0.5$)
+- addition of two inputs ($\alpha = 1, \beta = 1$)
+- subtraction of two inputs ($\alpha = 1, \beta = -1$)
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/34272583/231132540-e881e5a0-03ab-49c0-805c-5b7917f06624.svg" alt="MultiAffine" style="display: block; margin: auto; width: 50%;">
+</p>
+
+```c++
+DenseInput inp1{5};
+DenseInput inp2{5};
+    
+WeightedSum sum{&inp1, &inp2, 1, 2};  // alpha = 1, beta = 2
+```
+
