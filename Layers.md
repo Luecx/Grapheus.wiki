@@ -19,7 +19,7 @@
 |    **SELECTORS**      |         	|       	|       	|       	|                                        	|
 |     Select    	|      D+S     	|      D        |      N+1      |       1      	| All inputs must have the same size            |
 |     SelectSingle    	|      D+S     	|      D        |      1+1      |       1      	| input must be divisible by #choices           |
-|   Distribute  	|      D+S     	|      D        |      1+1      |       N      	|                                               |
+|<s>Distribute</s>  	|      D+S     	|      D        |      1+1      |       N      	|                                               |
 |                       |        	|       	|       	|       	|                                        	|
 |    **Input**          |         	|       	|       	|       	|                                        	|
 |  SparseInput  	|      -     	|      S      	|      -      	|       1      	|                                             	|
